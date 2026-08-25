@@ -1,0 +1,122 @@
+/* ------------------------------------------------------------------
+   Design tokens
+   Monochromatic slate scale + a small set of functional status colors.
+   Kept deliberately narrow per the design handoff — no one-off hex
+   values sprinkled into components. If a new color is needed, it gets
+   added here first.
+
+   Light theme: the scale below keeps the same variable names as the
+   original dark build (so App.css and the components didn't need to
+   change), just with the lightness direction flipped — 900s are now
+   near-white surfaces, 050 is near-black text, instead of the reverse.
+   ------------------------------------------------------------------ */
+:root {
+  /* base scale — paper-and-ink direction: high numbers are light
+     surfaces, low numbers are dark text */
+  --ink-950: #f4f6f9;
+  --ink-900: #ffffff;
+  --ink-850: #f7f9fb;
+  --ink-800: #edf0f4;
+  --ink-700: #dde2e9;
+  --ink-600: #7c8798;
+  --ink-400: #55606f;
+  --ink-200: #3a4351;
+  --ink-100: #262e3a;
+  --ink-050: #14181f;
+
+  /* single interactive accent — a muted signal-teal, tying back to the
+     "sending a signal" theme of the product rather than a decorative pick */
+  --accent: #2f8794;
+  --accent-dim: #1f5b64;
+  --accent-soft: rgba(47, 135, 148, 0.1);
+
+  /* status colors — darkened relative to the dark-theme build so text set
+     in these colors still clears ~4.5:1 contrast against a white/near-white
+     background; the "soft" variants stay light for chip backgrounds */
+  --status-waiting: #8a6d16;
+  --status-waiting-soft: rgba(201, 162, 39, 0.16);
+  --status-sending: #1f6b76;
+  --status-sending-soft: rgba(47, 135, 148, 0.14);
+  --status-notified: #2f7a4c;
+  --status-notified-soft: rgba(79, 157, 110, 0.16);
+  --status-failed: #a83c2b;
+  --status-failed-soft: rgba(200, 90, 74, 0.16);
+
+  /* type */
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* spacing rhythm — 16 / 32 as the primary steps, 8 as the half-step */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--ink-950);
+  color: var(--ink-050);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
