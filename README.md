@@ -41,7 +41,7 @@ You can view the live deployment of this project here:
 - Twilio Mock
 - Browser Console for telemetry simulation
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 src/
